@@ -12,7 +12,8 @@ público ao qual se destina.
 - Vue Router;
 - Bootstrap 5;
 - Bootstrap Icons;
-- Axios.
+- Axios;
+- FastAPI e SQLite.
 
 ## Pré-requisitos
 
@@ -82,6 +83,45 @@ npm run lint
 npm run build
 npm run preview
 ```
+
+## API FastAPI
+
+A API fica na pasta `backend` e utiliza SQLite. Na primeira inicialização, o
+banco `backend/hotel_pet.db` é criado com os tutores e pets de exemplo do
+arquivo `db.json`.
+
+Crie e ative um ambiente virtual e instale as dependências:
+
+```powershell
+cd backend
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Inicie a API a partir da pasta `backend`:
+
+```powershell
+python -m uvicorn app.main:app --reload
+```
+
+A API estará em `http://localhost:8000`; a documentação interativa fica em
+`http://localhost:8000/docs`.
+
+| Método | Endpoint | Operação |
+| --- | --- | --- |
+| `GET` | `/tutores` | Listar tutores (`listartutores`) |
+| `GET` | `/pets` | Listar pets (`listarpets`) |
+| `GET` | `/tutores/{id}` | Consultar tutor por ID (`consultartutor`) |
+| `GET` | `/pets/{id}` | Consultar pet por ID (`consultarpet`) |
+
+Os caminhos `/listartutores`, `/listarpets`, `/consultartutor/{id}` e
+`/consultarpet/{id}` também estão disponíveis com os nomes literais da
+atividade.
+
+Os pets possuem uma chave estrangeira `tutor_id` ligada à tabela `tutores`.
+Na resposta JSON, ela é apresentada como `tutorId`, mantendo o formato do
+`db.json`. IDs inexistentes retornam HTTP `404`.
 
 ## Estrutura do projeto
 
